@@ -679,7 +679,14 @@ if (mix) {
     list.append(item);
   });
   container.append(list);
-
+if (mix.archive) {
+  const credit = document.createElement("p");
+  const link = document.createElement("a");
+  link.href = mix.archive;
+  link.textContent = "Archive sonore · Typical Hypnotic Induction (1960)";
+  credit.append(link);
+  container.append(credit);
+}
   const footer = document.createElement("footer");
   footer.textContent = "Selected grooves for bleeding ears.";
   container.append(footer);
