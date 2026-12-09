@@ -388,6 +388,30 @@ section{
 }
  
 }
+
+.latest-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mix-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:18px;
+}
+.mix-filters[hidden]{display:none}
+.mix-filters a{
+  border:1px solid var(--line);
+  padding:8px 12px;
+  color:var(--fg);
+  font-size:12px;
+}
+.mix-filters a[aria-current="true"]{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+#latest,#mixes,#mes-mixes,#guests{scroll-margin-top:85px}
+#mes-mixes,#guests{display:block}
+@media(max-width:700px){
+  .grid.latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -396,7 +420,9 @@ section{
   <div class="wrap header-inner">
     <a href="#" class="brand">ARCHIVRES</a>
     <nav>
+      <a href="#latest">Dernières sorties</a>
       <a href="#mixes">Mixes</a>
+      <a href="#guests">Guests</a>
       <a href="#about">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -429,14 +455,28 @@ section{
     </a>
   </section>
 </div>
-  <section id="mixes">
+  <section id="latest" hidden aria-labelledby="latest-title">
     <div class="wrap">
       <div class="section-head">
-        <h2>Transmissions</h2>
-        <span>ARCHIVRES + GUESTS</span>
+        <h2 id="latest-title">Dernières sorties</h2>
       </div>
+      <div class="grid latest-grid" id="latest-mixes"></div>
+    </div>
+  </section>
 
-      <div class="grid">
+  <section id="mixes" aria-labelledby="mixes-title">
+    <div class="wrap">
+      <span id="mes-mixes"></span><span id="guests"></span>
+      <div class="section-head">
+        <h2 id="mixes-title">Transmissions</h2>
+      </div>
+      <div class="mix-filters" role="group" aria-label="Filtrer les transmissions" hidden>
+        <a href="#mixes">Tout</a>
+        <a href="#mes-mixes">Mes mixes</a>
+        <a href="#guests">Guests</a>
+      </div>
+      <div class="grid" id="mix-catalogue">
+        <!-- Ajouter les nouvelles pochettes en tête du catalogue. -->
         <article class="card">
   <a class="cover" href="mix.html?id=10" style="display:block;">
     <img src="assets/archivre-10-hypnotic-session.png"
@@ -446,6 +486,39 @@ section{
     <div class="kicker">ARCHIVRE_10</div>
     <h3 class="title">Hypnotic Session</h3>
     <div class="tags">Collage sonore / Experimental / Trip-hop</div>
+  </div>
+</article>
+        <article class="card">
+  <a class="cover" href="mix.html?id=guest-006" style="display:block;">
+    <img src="assets/guest-006-sue-ellen-tribe.png"
+         alt="ARCHIVRES GUEST 006 — CNCRT FRQ par Sue Ellen Tribe">
+  </a>
+  <div class="meta">
+    <div class="kicker">GUEST_006</div>
+    <h3 class="title">CNCRT FRQ — Sue Ellen Tribe</h3>
+    <div class="tags">Breakbeat / Broken Dub / Acid / Experimental</div>
+  </div>
+</article>
+        <article class="card">
+  <a class="cover" href="mix.html?id=guest-005" style="display:block;">
+    <img src="https://i1.sndcdn.com/artworks-Oy972neCWrdrt46w-HplvvA-t500x500.jpg"
+         alt="ARCHIVRES GUEST 005 — Hate Anthem par Poulidop Non Stop">
+  </a>
+  <div class="meta">
+    <div class="kicker">GUEST_005</div>
+    <h3 class="title">Hate Anthem — POULIDOP NON STOP</h3>
+    <div class="tags">Rock / Punk / Grunge / Rap</div>
+  </div>
+</article>
+        <article class="card">
+  <a class="cover" href="mix.html?id=guest-004" style="display:block;">
+    <img src="https://i1.sndcdn.com/artworks-zQGl3vh5rAPTQngY-NyG5WQ-t500x500.jpg"
+         alt="ARCHIVRES GUEST 004 — SEYNA">
+  </a>
+  <div class="meta">
+    <div class="kicker">GUEST_004</div>
+    <h3 class="title">SEYNA</h3>
+    <div class="tags">Techno</div>
   </div>
 </article>
         <article class="card">
@@ -459,7 +532,7 @@ section{
     <div class="tags">Punk / Post-punk / Rock / Hip-hop</div>
   </div>
 </article>
-<article class="card">
+        <article class="card">
   
 <a class="cover" href="mix.html?id=08" style="display:block;">
   <img src="assets/archivre_08_notoyzallowed.png"
@@ -472,7 +545,23 @@ section{
   <div class="tags">Hip-hop / UK Ragga / Dub</div>
   </div>
 </article>
-      <article class="card">
+        <article class="card">
+  <a class="cover" href="mix.html?id=guest-003" style="display:block;">
+    <img src="assets/Future0s mix.png"
+         alt="ARCHIVRES GUEST 003 — Future0s">
+  </a>
+
+
+
+<div class="meta">
+  <div class="kicker">GUEST_003</div>
+  <h3 class="title">FUTURE0S</h3>
+  <div class="tags">J-pop / City Pop / Indie</div>
+</div>
+
+
+</article>
+        <article class="card">
   
 <a class="cover" href="mix.html?id=07" style="display:block;">
   <img src="assets/archivre_07_no_signal_from_earth_jetfm.jpg"
@@ -486,7 +575,32 @@ section{
     <div class="tags">Collage / Experimental / Cosmic</div>
   </div>
 </article>
-<article class="card">
+        <article class="card">
+
+<a class="cover" href="mix.html?id=guest-002" style="display:block;">
+  <img src="assets/guest-002-soupe-a-los-leon.png.png" alt="ARCHIVRES GUEST 002 — Soupe à l'os par Léon">
+</a>
+
+  <div class="meta">
+    <div class="kicker">GUEST_002</div>
+    <h3 class="title">Soupe à l'os — Léon</h3>
+<div class="tags">Memphis Rap / Phonk / Trap</div>
+  </div>
+</article>
+        <article class="card">
+
+<a class="cover" href="mix.html?id=guest-001" style="display:block;">
+  <img src="assets/guest-001-mixture-iris.png" alt="ARCHIVRES GUEST 001 — Mixture par Iris">
+</a>
+
+
+        <div class="meta">
+          <div class="kicker">GUEST_001</div>
+          <h3 class="title">MIXTURE — IRIS</h3>
+          <div class="tags">Electro / Techno</div>
+        </div>
+      </article>
+        <article class="card">
  
 <a class="cover" href="mix.html?id=06" style="display:block;">
   <img src="assets/archivre-06-sans-moderation.webp"
@@ -500,7 +614,7 @@ section{
     <div class="tags">Collage / Post-punk / Experimental</div>
   </div>
 </article>
-       <article class="card">
+        <article class="card">
  
 <a class="cover" href="mix.html?id=05" style="display:block;">
   <img src="assets/archivre-05-transistor.webp"
@@ -514,8 +628,7 @@ section{
     <div class="tags">Archives / House / French music</div>
   </div>
 </article>
-
-       <article class="card">
+        <article class="card">
   
 <a class="cover" href="mix.html?id=04" style="display:block;">
   <img src="assets/archivre-04-ufology.webp"
@@ -529,7 +642,6 @@ section{
     <div class="tags">Electronic / Dub / Experimental</div>
   </div>
 </article>
-
         <article class="card">
  
 <a class="cover" href="mix.html?id=03" style="display:block;">
@@ -543,7 +655,6 @@ section{
     <div class="tags">Punk / Post-punk / Rock</div>
   </div>
 </article>
-
         <article class="card">
   
 <a class="cover" href="mix.html?id=02" style="display:block;">
@@ -558,7 +669,6 @@ section{
     <div class="tags">Post-punk / Dub / Cold wave</div>
   </div>
 </article>
-
         <article class="card">
   
 <a class="cover" href="mix.html?id=01" style="display:block;">
@@ -575,97 +685,7 @@ section{
 </article>
       </div>
     </div>
-  <section id="guests">
-  <div class="wrap">
-
-    <div class="section-head">
-      <h2>Guests</h2>
-      <span>Guest transmissions</span>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-  <a class="cover" href="mix.html?id=guest-006" style="display:block;">
-    <img src="assets/guest-006-sue-ellen-tribe.png"
-         alt="ARCHIVRES GUEST 006 — CNCRT FRQ par Sue Ellen Tribe">
-  </a>
-  <div class="meta">
-    <div class="kicker">GUEST_006</div>
-    <h3 class="title">CNCRT FRQ — Sue Ellen Tribe</h3>
-    <div class="tags">Breakbeat / Broken Dub / Acid / Experimental</div>
-  </div>
-</article>
-      <article class="card">
-  <a class="cover" href="mix.html?id=guest-005" style="display:block;">
-    <img src="https://i1.sndcdn.com/artworks-Oy972neCWrdrt46w-HplvvA-t500x500.jpg"
-         alt="ARCHIVRES GUEST 005 — Hate Anthem par Poulidop Non Stop">
-  </a>
-  <div class="meta">
-    <div class="kicker">GUEST_005</div>
-    <h3 class="title">Hate Anthem — POULIDOP NON STOP</h3>
-    <div class="tags">Rock / Punk / Grunge / Rap</div>
-  </div>
-</article>
-<article class="card">
-  <a class="cover" href="mix.html?id=guest-004" style="display:block;">
-    <img src="https://i1.sndcdn.com/artworks-zQGl3vh5rAPTQngY-NyG5WQ-t500x500.jpg"
-         alt="ARCHIVRES GUEST 004 — SEYNA">
-  </a>
-  <div class="meta">
-    <div class="kicker">GUEST_004</div>
-    <h3 class="title">SEYNA</h3>
-    <div class="tags">Techno</div>
-  </div>
-</article>
-
-<article class="card">
-  <a class="cover" href="mix.html?id=guest-003" style="display:block;">
-    <img src="assets/Future0s mix.png"
-         alt="ARCHIVRES GUEST 003 — Future0s">
-  </a>
-
- 
-
-<div class="meta">
-  <div class="kicker">GUEST_003</div>
-  <h3 class="title">FUTURE0S</h3>
-  <div class="tags">J-pop / City Pop / Indie</div>
-</div>
-
-
-</article>
-
-
-      <article class="card">
-      
-<a class="cover" href="mix.html?id=guest-001" style="display:block;">
-  <img src="assets/guest-001-mixture-iris.png" alt="ARCHIVRES GUEST 001 — Mixture par Iris">
-</a>
-
-
-        <div class="meta">
-          <div class="kicker">GUEST_001</div>
-          <h3 class="title">MIXTURE — IRIS</h3>
-          <div class="tags">Electro / Techno</div>
-        </div>
-      </article>
-
-      <article class="card">
-  
-<a class="cover" href="mix.html?id=guest-002" style="display:block;">
-  <img src="assets/guest-002-soupe-a-los-leon.png.png" alt="ARCHIVRES GUEST 002 — Soupe à l'os par Léon">
-</a>
-
-  <div class="meta">
-    <div class="kicker">GUEST_002</div>
-    <h3 class="title">Soupe à l'os — Léon</h3>
-<div class="tags">Memphis Rap / Phonk / Trap</div>
-  </div>
-</article>
-
-    </div>
-  </div>
-</section>
+  </section>
 
   <section id="about">
     <div class="wrap info-grid">
@@ -736,6 +756,35 @@ section{
   </div>
 </footer>
 
+
+<script>
+  const catalogue = document.querySelector("#mix-catalogue");
+  const latest = document.querySelector("#latest-mixes");
+  const filters = document.querySelector(".mix-filters");
+  const cards = [...catalogue.querySelectorAll(".card")];
+
+  for (const card of cards.slice(0, 3)) {
+    latest.append(card.cloneNode(true));
+  }
+  latest.closest("section").hidden = cards.length === 0;
+  filters.hidden = false;
+
+  function filterCatalogue() {
+    const hash = window.location.hash;
+    const active = hash === "#guests" || hash === "#mes-mixes" ? hash : "#mixes";
+    for (const card of cards) {
+      const url = new URL(card.querySelector(".cover").href);
+      const guest = url.searchParams.get("id").startsWith("guest-");
+      card.hidden = active === "#guests" ? !guest : active === "#mes-mixes" && guest;
+    }
+    for (const link of filters.querySelectorAll("a")) {
+      link.setAttribute("aria-current", String(link.hash === active));
+    }
+  }
+
+  window.addEventListener("hashchange", filterCatalogue);
+  filterCatalogue();
+</script>
 </body>
 </html>
 
