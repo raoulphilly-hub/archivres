@@ -762,6 +762,62 @@ section{
   const latest = document.querySelector("#latest-mixes");
   const filters = document.querySelector(".mix-filters");
   const cards = [...catalogue.querySelectorAll(".card")];
+  const genreKeys = new Map();
+  let selectedGenre = "";
+
+  const reset = document.createElement("button");
+  reset.type = "button";
+  reset.hidden = true;
+  reset.style.cssText = "background:none;color:var(--accent);border:1px solid var(--accent);padding:8px 12px;cursor:pointer";
+  filters.append(reset);
+
+  const status = document.createElement("p");
+  status.setAttribute("role", "status");
+  status.className = "tags";
+  catalogue.after(status);
+
+  function filterCatalogue() {
+    const hash = window.location.hash;
+    const active = hash === "#guests" || hash === "#mes-mixes" ? hash : "#mixes";
+
+    for (const card of cards) {
+      const guest = new URL(card.querySelector(".cover").href).searchParams.get("id").startsWith("guest-");
+      const matchesType = active === "#mixes" || (active === "#guests" ? guest : !guest);
+      card.hidden = !matchesType || Boolean(selectedGenre && !genreKeys.get(card).includes(selectedGenre));
+    }
+
+    for (const link of filters.querySelectorAll("a")) {
+      link.setAttribute("aria-current", String(link.hash === active));
+    }
+
+    for (const button of document.querySelectorAll("button[data-genre]")) {
+      const pressed = button.dataset.genre === selectedGenre;
+      button.setAttribute("aria-pressed", String(pressed));
+      button.style.color = pressed ? "var(--accent)" : "inherit";
+    }
+
+    reset.hidden = !selectedGenre;
+    reset.textContent = selectedGenre ? "Effacer le filtre de style" : "";
+    const count = cards.filter(card => !card.hidden).length;
+    status.textContent = count === 0 ? "Aucun mix pour ce style dans cette rubrique." : "";
+  }
+
+  for (const card of cards) {
+    const tags = card.querySelector(".tags");
+    const genres = tags ? tags.textContent.split("/").map(tag => tag.trim()).filter(Boolean) : [];
+    genreKeys.set(card, genres.map(genre => genre.toLowerCase()));
+    if (!tags) continue;
+    tags.replaceChildren();
+    genres.forEach((genre, index) => {
+      if (index) tags.append(" / ");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.genre = genre.toLowerCase();
+      button.textContent = genre;
+      button.style.cssText = "background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer";
+      tags.append(button);
+    });
+  }
 
   for (const card of cards.slice(0, 3)) {
     latest.append(card.cloneNode(true));
@@ -769,22 +825,24 @@ section{
   latest.closest("section").hidden = cards.length === 0;
   filters.hidden = false;
 
-  function filterCatalogue() {
-    const hash = window.location.hash;
-    const active = hash === "#guests" || hash === "#mes-mixes" ? hash : "#mixes";
-    for (const card of cards) {
-      const url = new URL(card.querySelector(".cover").href);
-      const guest = url.searchParams.get("id").startsWith("guest-");
-      card.hidden = active === "#guests" ? !guest : active === "#mes-mixes" && guest;
-    }
-    for (const link of filters.querySelectorAll("a")) {
-      link.setAttribute("aria-current", String(link.hash === active));
-    }
-  }
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button[data-genre]");
+    if (!button) return;
+    selectedGenre = selectedGenre === button.dataset.genre ? "" : button.dataset.genre;
+    filterCatalogue();
+    document.querySelector("#mixes").scrollIntoView();
+    if (selectedGenre && button.closest("#latest-mixes")) reset.focus({preventScroll: true});
+  });
 
+  reset.addEventListener("click", () => {
+    selectedGenre = "";
+    filterCatalogue();
+    filters.querySelector('a[aria-current="true"]').focus();
+  });
   window.addEventListener("hashchange", filterCatalogue);
   filterCatalogue();
 </script>
+
 </body>
 </html>
 
