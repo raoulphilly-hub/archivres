@@ -98,6 +98,7 @@ const mixes = {
     "soundcloud": "https://soundcloud.com/archivres_radio/archivres-guest",
     "description": "Selecta GIHUN is a reggae selecta and vinyl enthusiast based in Daegu, South Korea. Rooted in Jamaican music culture, his selections move through Ska, Rocksteady, Boss Reggae and Early Reggae, bringing together timeless sounds from Jamaica and beyond. With a deep appreciation for vintage records and the culture surrounding them, he focuses on creating a natural musical journey through carefully selected records, blending old sounds with a fresh perspective. Through his selections, Selecta GIHUN shares his love for reggae music and the timeless spirit of vinyl.",
     "radio": "Daegu, South Korea",
+    "instagram": "gihun1811",
     "tracks": [
       "The Maytals — 54-46 Was My Number",
       "Harry J All Star — Liquidator",
@@ -703,6 +704,13 @@ if (mix) {
   radio.className = "genres";
   radio.textContent = mix.radio;
   container.append(radio);
+
+  if (mix.instagram) {
+    const instagram = document.createElement("a");
+    instagram.href = "https://www.instagram.com/" + mix.instagram + "/";
+    instagram.textContent = "@" + mix.instagram;
+    container.append(instagram);
+  }
 
   const heading = document.createElement("h2");
   heading.textContent = "TRACKLIST";
