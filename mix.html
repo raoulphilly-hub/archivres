@@ -90,6 +90,15 @@
 
 <script>
 const mixes = {
+  "sorry-for-your-loss": {
+    "number": "ARCHIVRE HORS-SÉRIE",
+    "title": "Sorry for Your Loss",
+    "genres": "Collage sonore / Rockabilly / Reggae",
+    "cover": "https://i1.sndcdn.com/artworks-7Imd72596zdKo5xF-XnAFvA-t500x500.jpg",
+    "soundcloud": "https://soundcloud.com/archivres_radio/archivre-hors-s-rie-sorry-for",
+    "description": "Une heure à zapper sur la télé américaine des années 80 et 90. Sur une chaîne, c’est Noël en Jamaïque. Sur la suivante, ça part en rockabilly. Encore un coup de télécommande et on tombe sur un cirque d’horreur. Joyeux Noël et bon zapping.",
+    "externalLink": true
+  },
   "guest-007": {
     "number": "ARCHIVRES GUEST 007",
     "title": "SELECTA GIHUN HEAVY HEAVY BOSS SESSION",
@@ -680,18 +689,25 @@ if (mix) {
   genres.className = "genres";
   genres.textContent = mix.genres;
 
-  const player = document.createElement("iframe");
-  player.className = "player";
-  player.width = "100%";
-  player.height = "166";
-  player.style.border = "0";
-  player.allow = "autoplay";
-  player.title = "Lecteur SoundCloud";
-  player.src = "https://w.soundcloud.com/player/?url=" +
-    encodeURIComponent(mix.soundcloud) +
-    "&color=%23ff5500&auto_play=false";
-
-  info.append(number, title, genres, player);
+  if (mix.externalLink) {
+    const link = document.createElement("a");
+    link.href = mix.soundcloud;
+    link.textContent = "Écouter sur SoundCloud";
+    info.append(number, title, genres, link);
+  } else {
+    const player = document.createElement("iframe");
+    player.className = "player";
+    player.width = "100%";
+    player.height = "166";
+    player.style.border = "0";
+    player.allow = "autoplay";
+    player.title = "Lecteur SoundCloud";
+    player.src = "https://w.soundcloud.com/player/?url=" +
+      encodeURIComponent(mix.soundcloud) +
+      "&color=%23ff5500&auto_play=false";
+  
+    info.append(number, title, genres, player);
+  }
   hero.append(image, info);
   container.append(hero);
 
@@ -700,30 +716,32 @@ if (mix) {
   description.textContent = mix.description;
   container.append(description);
 
-  const radio = document.createElement("p");
-  radio.className = "genres";
-  radio.textContent = mix.radio;
-  container.append(radio);
+  if (!mix.externalLink) {
+    const radio = document.createElement("p");
+    radio.className = "genres";
+    radio.textContent = mix.radio;
+    container.append(radio);
 
-  if (mix.instagram) {
-    const instagram = document.createElement("a");
-    instagram.href = "https://www.instagram.com/" + mix.instagram + "/";
-    instagram.textContent = "@" + mix.instagram;
-    container.append(instagram);
+    if (mix.instagram) {
+      const instagram = document.createElement("a");
+      instagram.href = "https://www.instagram.com/" + mix.instagram + "/";
+      instagram.textContent = "@" + mix.instagram;
+      container.append(instagram);
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = "TRACKLIST";
+    container.append(heading);
+
+    const list = document.createElement("ol");
+    list.className = "tracklist";
+    mix.tracks.forEach(track => {
+      const item = document.createElement("li");
+      item.textContent = track;
+      list.append(item);
+    });
+    container.append(list);
   }
-
-  const heading = document.createElement("h2");
-  heading.textContent = "TRACKLIST";
-  container.append(heading);
-
-  const list = document.createElement("ol");
-  list.className = "tracklist";
-  mix.tracks.forEach(track => {
-    const item = document.createElement("li");
-    item.textContent = track;
-    list.append(item);
-  });
-  container.append(list);
 if (mix.archive) {
   const credit = document.createElement("p");
   const link = document.createElement("a");
